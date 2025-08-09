@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Earn Money</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Your Monetag Script tag is correctly placed here -->
+    <script src='//libtl.com/sdk.js' data-zone='9626302' data-sdk='show_9626302'></script>
+
+    <style>
+        :root {
+            --tg-theme-bg-color: #f4f7f9;
+            --tg-theme-text-color: #1c1c1e;
+            --tg-theme-button-color: #16a085; /* New Teal Color */
+            --tg-theme-button-text-color: #ffffff;
+            --tg-theme-secondary-bg-color: #ffffff;
+            --tg-theme-hint-color: #8a8a8e;
+            --primary-gradient: linear-gradient(135deg, #1abc9c, #16a085); /* New Gradient */
+        }
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+            margin: 0;
+            padding: 15px 15px 80px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .page { display: none; width: 100%; max-width: 450px; }
+        .page.active { display: block; }
+        .card {
+            background-color: var(--tg-theme-secondary-bg-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            border: 1px solid #eef2f5;
+        }
+        .header-image {
+            width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        h2 { margin-top: 0; font-size: 24px; font-weight: 700; }
+        h3 { margin-top: 0; font-size: 18px; font-weight: 600; color: #333; }
+        #balance {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: var(--tg-theme-button-color);
+            margin: 10px 0;
+        }
+        .main-button {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: var(--tg-theme-button-text-color);
+            border: none; padding: 16px; font-size: 17px; font-weight: 600;
+            border-radius: 12px; cursor: pointer; transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.4);
+        }
+        .main-button:disabled { background: #bdc3c7; cursor: not-allowed; box-shadow: none; }
+        .main-button:active { transform: scale(0.97); }
+        .input-group { margin-bottom: 12px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 500; }
+        input, select {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #dfe6e9;
+            background-color: #fdfdfd; color: var(--tg-theme-text-color);
+            box-sizing: border-box; font-size: 16px;
+        }
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 65px;
+            background-color: var(--tg-theme-secondary-bg-color);
+            border-top: 1px solid #e5e5e5; display: flex;
+            justify-content: space-around; align-items: center;
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+        .nav-button {
+            background: none; border: none; cursor: pointer; display: flex;
+            flex-direction: column; align-items: center;
+            color: var(--tg-theme-hint-color); font-size: 10px; font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .nav-button.active { color: var(--tg-theme-button-color); font-weight: 600; }
+        .nav-button svg { width: 24px; height: 24px; margin-bottom: 4px; }
+        .task-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px; background-color: var(--tg-theme-bg-color);
+            border-radius: 10px; margin-bottom: 10px;
+        }
+        .task-info p { margin: 0; font-size: 16px; font-weight: 600; }
+        .task-info span { font-size: 12px; color: var(--tg-theme-button-color); font-weight: 600; }
+        .task-button {
+            background: var(--tg-theme-button-color); color: white; border: none;
+            border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer;
+        }
+        .task-button:disabled { background-color: #bdc3c7; }
+    </style>
+</head>
+<body>
+
+    <!-- VPN Blocker Overlay -->
+    <div id="vpn-check-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--tg-theme-bg-color, #f4f7f9); color: var(--tg-theme-text-color, #1c1c1e); z-index: 1000; display: flex; justify-content: center; align-items: center; text-align: center; flex-direction: column; padding: 20px;">
+        <div id="vpn-checking">
+            <h2 style="margin-top: 15px;">Checking Connection...</h2>
+            <p style="font-size: 16px;">Please wait while we verify your connection.</p>
+        </div>
+        <div id="vpn-required" style="display: none; max-width: 320px;">
+             <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <h2 style="margin-top: 15px;">VPN Required</h2>
+            <p style="font-size: 16px;">Please connect to a VPN to use this app.</p>
+            <p style="font-size: 14px; color: var(--tg-theme-hint-color, #8a8a8e); margin-top: 10px;">অ্যাপটি ব্যবহার করতে অনুগ্রহ করে একটি VPN কানেক্ট করুন।</p>
+            <!-- ** ADDED RELOAD BUTTON ** -->
+            <button id="reload-vpn-check" class="main-button" style="margin-top: 25px;">Reload & Check Again</button>
+        </div>
+    </div>
+
+
+    <main class="content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="card">
+                <svg class="header-image" viewBox="0 0 200 134" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_105_2)"><path d="M100 134C155.228 134 200 111.42 200 84.5C200 57.58 155.228 35 100 35C44.7715 35 0 57.58 0 84.5C0 111.42 44.7715 134 100 134Z" fill="#F0F2F5"/><path d="M126.88 38.3C127.18 37.19 127.84 36.32 128.84 35.68C129.84 35.04 130.85 34.82 131.88 35.03C138.82 36.46 142.39 42.17 142.39 48.31C142.39 54.87 138.56 60.12 131.39 60.12L121.39 60.12" stroke="#1c1c1e" stroke-width="4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.88 35.03C131.54 33.72 130.87 32.55 129.87 31.54C128.87 30.53 127.53 29.85 126.13 29.5L111.88 26.03L101.38 0.53L90.88 26.03L76.63 29.5C75.23 29.85 73.89 30.53 72.89 31.54C71.89 32.55 71.22 33.72 70.88 35.03L67.38 48.31H131.39L126.88 38.3Z" fill="#E0E0E0" stroke="#1c1c1e" stroke-width="4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M67.38 48.31V77.31C67.38 78.9665 68.032 80.5548 69.1946 81.7174C70.3572 82.8799 71.9455 83.5319 73.59 83.53H125.19C126.84 83.53 128.42 82.88 129.58 81.72C130.74 80.56 131.39 78.97 131.39 77.31V48.31H67.38Z" fill="#1ABC9C" stroke="#1c1c1e" stroke-width="4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="100.5" r="16" fill="#FFD700" stroke="#1c1c1e" stroke-width="4"/><path d="M100 84.5V116.5" stroke="#1c1c1e" stroke-width="4" stroke-linecap="round"/><path d="M104 90.5H108" stroke="#1c1c1e" stroke-width="4" stroke-linecap="round"/><path d="M92 110.5H96" stroke="#1c1c1e" stroke-width="4" stroke-linecap="round"/></g><defs><clipPath id="clip0_105_2"><rect width="200" height="134" fill="white"/></clipPath></defs></svg>
+                <h2>Your Balance</h2>
+                <p id="balance">৳0.00</p>
+                <p style="font-size: 16px; color: var(--tg-theme-hint-color);">Welcome, <span id="username">User</span>!</p>
+            </div>
+            <div class="card">
+                <h3>Main Task</h3>
+                <p>Click the button below to watch an ad and earn rewards.</p>
+                <p>Daily Ads Left: <b id="adsLeft" style="color: var(--tg-theme-button-color);">1000</b></p>
+                <button class="main-button" id="showAdButton" disabled>Verifying Connection...</button>
+            </div>
+        </div>
+
+        <!-- Tasks Page -->
+        <div id="tasks-page" class="page">
+            <div class="card">
+                <h3>One-Time Tasks</h3>
+                <div class="task-item">
+                    <div class="task-info">
+                        <p>Join Telegram Channel</p>
+                        <span>Reward: ৳<span id="channelReward"></span></span>
+                    </div>
+                    <button id="claimChannelReward" class="task-button">Claim</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Refer Page -->
+        <div id="refer-page" class="page">
+            <div class="card">
+                <h3>Invite Friends</h3>
+                <p>Share your link to invite friends to the app. Let's grow our community together!</p>
+                <div id="referralLink" style="word-wrap: break-word; background: #eee; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 15px;">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Wallet Page -->
+        <div id="wallet-page" class="page">
+            <div class="card">
+                <h3>Withdraw Funds</h3>
+                <p>Minimum withdrawal is ৳<span id="minWithdrawal"></span>.</p>
+                <div class="input-group"><label for="withdrawAmount">Amount (BDT)</label><input type="number" id="withdrawAmount" placeholder="e.g., 50"></div>
+                <div class="input-group"><label for="paymentMethod">Payment Method</label><select id="paymentMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Mobile Recharge">Mobile Recharge</option></select></div>
+                <div class="input-group"><label for="paymentDetails">Account Details</label><input type="text" id="paymentDetails" placeholder="Enter your account number"></div>
+                <button class="main-button" id="withdrawButton">Request Withdrawal</button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <button class="nav-button active" data-page="home-page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"></path></svg><span>Home</span></button>
+        <button class="nav-button" data-page="tasks-page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12l-1.43 1.43L3.43 15 2 16.43 4.14 18.57 2.71 20 4.14 21.43l1.43-1.43L7.71 22l1.43-1.43L10.57 22l1.43-1.43 2.86-2.86-.01.01z"></path></svg><span>Tasks</span></button>
+        <button class="nav-button" data-page="refer-page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"></path></svg><span>Refer</span></button>
+        <button class="nav-button" data-page="wallet-page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg><span>Wallet</span></button>
+    </nav>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- VPN Check Logic (START) ---
+            async function checkVPN() {
+                const checkingDiv = document.getElementById('vpn-checking');
+                const requiredDiv = document.getElementById('vpn-required');
+                const overlay = document.getElementById('vpn-check-overlay');
+
+                try {
+                    const response = await fetch('https://api.ip-api.com/json/?fields=status,message,timezone');
+                    if (!response.ok) throw new Error('API request failed');
+                    const data = await response.json();
+                    if (data.status !== 'success') throw new Error(data.message || 'Failed to get IP data');
+                    
+                    const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    const ipTimezone = data.timezone;
+
+                    if (browserTimezone === ipTimezone) {
+                        checkingDiv.style.display = 'none';
+                        requiredDiv.style.display = 'block';
+                    } else {
+                        overlay.style.display = 'none';
+                        initializeApp();
+                    }
+                } catch (error) {
+                    console.error('VPN Check Error:', error);
+                    checkingDiv.style.display = 'none';
+                    requiredDiv.innerHTML = `
+                        <h2 style="margin-top: 15px;">Connection Error</h2>
+                        <p style="font-size: 16px;">Could not verify your connection. Please check your internet and reload.</p>
+                        <button id="reload-vpn-check" class="main-button" style="margin-top: 25px;">Try Again</button>`;
+                    requiredDiv.style.display = 'block';
+                }
+            }
+            // --- VPN Check Logic (END) ---
+
+            // ** ADDED EVENT LISTENER FOR RELOAD BUTTON **
+            document.getElementById('reload-vpn-check').addEventListener('click', () => {
+                const btn = document.getElementById('reload-vpn-check');
+                btn.textContent = 'Reloading...';
+                btn.disabled = true;
+                location.reload();
+            });
+
+            function initializeApp() {
+                const CONFIG = {
+                    rewardPerAd: 0.20,
+                    minWithdrawal: 50.00,
+                    telegramChannelReward: 2.00,
+                    dailyAdLimit: 1000,
+                    botToken: '8446742433:AAHrZT6yrpBxMCtxhR7dW9uQmYFk880kZTE',
+                    adminTelegramId: '6602114388',
+                    botUsername: 'incomeapp6289_bot',
+                    telegramChannelUrl: 'https://t.me/EarningHelpBD11'
+                };
+                
+                const rewardedAdFunction = 'show_9626302'; 
+
+                const tg = window.Telegram.WebApp;
+                if (tg) { tg.ready(); tg.expand(); tg.enableClosingConfirmation(); }
+                
+                const tgUser = tg?.initDataUnsafe?.user;
+                const userId = tgUser?.id || 'guest';
+
+                const balanceElement = document.getElementById('balance');
+                const showAdButton = document.getElementById('showAdButton');
+                const adsLeftElement = document.getElementById('adsLeft');
+                let userBalance = 0;
+
+                function getTodayDateString() {
+                    const today = new Date();
+                    return `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+                }
+
+                function loadData() {
+                    const savedBalance = localStorage.getItem(`balance_${userId}`);
+                    userBalance = savedBalance ? parseFloat(savedBalance) : 0;
+                    updateBalanceDisplay();
+                }
+
+                function saveData() { 
+                    localStorage.setItem(`balance_${userId}`, userBalance.toString()); 
+                }
+
+                function updateBalanceDisplay() { 
+                    balanceElement.textContent = `৳${userBalance.toFixed(2)}`; 
+                }
+
+                function checkAdLimit() {
+                    const today = getTodayDateString();
+                    const adCountKey = `adCount_${today}_${userId}`;
+                    const adsWatchedToday = parseInt(localStorage.getItem(adCountKey) || '0');
+                    const adsRemaining = CONFIG.dailyAdLimit - adsWatchedToday;
+
+                    adsLeftElement.textContent = adsRemaining > 0 ? adsRemaining : 0;
+                    if (adsRemaining <= 0) {
+                        showAdButton.disabled = true;
+                        showAdButton.textContent = 'Daily Limit Reached';
+                    } else {
+                        showAdButton.disabled = false;
+                        showAdButton.textContent = 'Watch Ad & Earn';
+                    }
+                }
+
+                const navButtons = document.querySelectorAll('.nav-button');
+                const pages = document.querySelectorAll('.page');
+                navButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        pages.forEach(p => p.classList.remove('active'));
+                        navButtons.forEach(b => b.classList.remove('active'));
+                        document.getElementById(button.dataset.page).classList.add('active');
+                        button.classList.add('active');
+                    });
+                });
+
+                showAdButton.addEventListener('click', () => {
+                    showAdButton.disabled = true; 
+                    showAdButton.textContent = 'Loading Ad...';
+                    if (window[rewardedAdFunction]) {
+                        window[rewardedAdFunction]().then(() => {
+                            userBalance += CONFIG.rewardPerAd;
+                            saveData(); 
+                            updateBalanceDisplay();
+                            
+                            const today = getTodayDateString();
+                            const adCountKey = `adCount_${today}_${userId}`;
+                            let adsWatchedToday = parseInt(localStorage.getItem(adCountKey) || '0');
+                            localStorage.setItem(adCountKey, (adsWatchedToday + 1).toString());
+
+                            tg.showAlert(`Congrats! You've earned ৳${CONFIG.rewardPerAd.toFixed(2)}.`);
+                        }).catch(err => {
+                            tg.showAlert('Ad was closed early. No reward was given.');
+                        }).finally(() => {
+                            checkAdLimit();
+                        });
+                    } else {
+                         tg.showAlert('Ad function not available. Please try again later.');
+                         checkAdLimit();
+                    }
+                });
+                
+                const claimChannelRewardBtn = document.getElementById('claimChannelReward');
+                document.getElementById('channelReward').textContent = CONFIG.telegramChannelReward.toFixed(2);
+                const channelTaskKey = `task_channel_${userId}`;
+                if (localStorage.getItem(channelTaskKey)) {
+                    claimChannelRewardBtn.textContent = 'Completed';
+                    claimChannelRewardBtn.disabled = true;
+                }
+                claimChannelRewardBtn.addEventListener('click', () => {
+                    if (claimChannelRewardBtn.textContent === 'Claim') {
+                        tg.openLink(CONFIG.telegramChannelUrl);
+                        claimChannelRewardBtn.textContent = 'Verify';
+                    } else if (claimChannelRewardBtn.textContent === 'Verify') {
+                        userBalance += CONFIG.telegramChannelReward;
+                        saveData(); 
+                        updateBalanceDisplay();
+                        localStorage.setItem(channelTaskKey, 'completed');
+                        claimChannelRewardBtn.textContent = 'Completed';
+                        claimChannelRewardBtn.disabled = true;
+                        tg.showAlert(`Thank you! You've received ৳${CONFIG.telegramChannelReward.toFixed(2)}.`);
+                    }
+                });
+                
+                if (tgUser) {
+                    const referralLinkElement = document.getElementById('referralLink');
+                    const referralLink = `https://t.me/${CONFIG.botUsername}?start=${userId}`;
+                    referralLinkElement.textContent = referralLink;
+                    referralLinkElement.addEventListener('click', () => {
+                        navigator.clipboard.writeText(referralLink)
+                            .then(() => tg.showAlert('Referral link copied!'))
+                            .catch(() => tg.showAlert('Could not copy the link.'));
+                    });
+                }
+
+                const paymentMethodSelect = document.getElementById('paymentMethod');
+                const paymentDetailsInput = document.getElementById('paymentDetails');
+                paymentMethodSelect.addEventListener('change', (e) => {
+                    const method = e.target.value;
+                    paymentDetailsInput.placeholder = `Enter your ${method} Number`;
+                });
+
+                document.getElementById('withdrawButton').addEventListener('click', () => {
+                    const withdrawBtn = document.getElementById('withdrawButton');
+                    const amount = parseFloat(document.getElementById('withdrawAmount').value);
+                    const method = document.getElementById('paymentMethod').value;
+                    const details = document.getElementById('paymentDetails').value.trim();
+
+                    if (isNaN(amount) || amount < CONFIG.minWithdrawal) { tg.showAlert(`Minimum withdrawal is ৳${CONFIG.minWithdrawal}.`); return; }
+                    if (amount > userBalance) { tg.showAlert('Insufficient balance.'); return; }
+                    if (details === '') { tg.showAlert('Please enter your account details.'); return; }
+
+                    withdrawBtn.disabled = true; withdrawBtn.textContent = 'Processing...';
+
+                    const userInfo = `User: ${tgUser.first_name || ''} (@${tgUser.username || 'N/A'})\nUser ID: ${tgUser.id}`;
+                    const message = `<b>New Withdrawal Request</b>\n\n<b>Amount:</b> ৳${amount.toFixed(2)}\n<b>Method:</b> ${method}\n<b>Details:</b> ${details}\n\n<b>User Info:</b>\n${userInfo}`;
+                    
+                    const url = `https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`;
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ chat_id: CONFIG.adminTelegramId, text: message, parse_mode: 'HTML' })
+                    }).then(response => response.json()).then(data => {
+                        if (data.ok) {
+                            userBalance -= amount;
+                            saveData(); 
+                            updateBalanceDisplay();
+                            tg.showAlert('Your withdrawal request has been sent successfully!');
+                        } else {
+                            tg.showAlert(`Error: ${data.description}`);
+                        }
+                    }).catch(error => {
+                        tg.showAlert('Failed to send request. Please try again.');
+                    }).finally(() => {
+                        withdrawBtn.disabled = false; withdrawBtn.textContent = 'Request Withdrawal';
+                    });
+                });
+
+                // --- Initial Setup ---
+                if (tgUser) {
+                    document.getElementById('username').textContent = tgUser.first_name || 'User';
+                }
+                document.getElementById('minWithdrawal').textContent = CONFIG.minWithdrawal.toFixed(2);
+                loadData();
+                checkAdLimit();
+            }
+
+            // Start the VPN check as soon as the page loads.
+            checkVPN();
+        });
+    </script>
+</body>
+</html>
